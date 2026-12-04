@@ -5,6 +5,10 @@ import java.time.LocalDate;
 
 public class RegistroHabitacionService {
 
+    private static final String FORMATO_HABITACION = "[1-3][0-9]{2}";
+    private static final String SOLO_LETRAS_Y_ESPACIOS = "[\\p{L} ]+";
+    private static final int MINIMO_LETRAS = 4;
+
     private final HabitacionRepository repository;
     private final Clock clock;
 
@@ -14,19 +18,29 @@ public class RegistroHabitacionService {
     }
 
     public String registrar(String numeroHabitacion, String nombreCliente, LocalDate fechaReserva) {
-        if (numeroHabitacion == null || numeroHabitacion.isBlank()
-                || nombreCliente == null || nombreCliente.isBlank()
-                || fechaReserva == null) {
+        if (estaVacio(numeroHabitacion) || estaVacio(nombreCliente) || fechaReserva == null) {
             return "Debe ingresar los datos requeridos";
         }
-        if (!numeroHabitacion.trim().matches("[1-3][0-9]{2}")) {
+        if (!esHabitacionValida(numeroHabitacion)) {
             return "Ingrese una habitación valida";
         }
-        String nombre = nombreCliente.trim();
-        long letras = nombre.chars().filter(Character::isLetter).count();
-        if (!nombre.matches("[\\p{L} ]+") || letras < 4) {
+        if (!esNombreValido(nombreCliente)) {
             return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
         }
         return null;
+    }
+
+    private boolean estaVacio(String valor) {
+        return valor == null || valor.isBlank();
+    }
+
+    private boolean esHabitacionValida(String numero) {
+        return numero.trim().matches(FORMATO_HABITACION);
+    }
+
+    private boolean esNombreValido(String nombre) {
+        String limpio = nombre.trim();
+        long letras = limpio.chars().filter(Character::isLetter).count();
+        return limpio.matches(SOLO_LETRAS_Y_ESPACIOS) && letras >= MINIMO_LETRAS;
     }
 }
