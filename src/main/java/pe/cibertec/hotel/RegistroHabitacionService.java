@@ -30,7 +30,8 @@ public class RegistroHabitacionService {
         if (!esFechaFutura(fechaReserva)) {
             return "Debe ingresar una fecha valida";
         }
-        return null;
+        repository.guardar(new Reserva(numeroHabitacion.trim(), nombreCliente.trim(), fechaReserva));
+        return "El registro ha sido exitoso";
     }
 
     private boolean estaVacio(String valor) {
