@@ -22,6 +22,11 @@ public class RegistroHabitacionService {
         if (!numeroHabitacion.trim().matches("[1-3][0-9]{2}")) {
             return "Ingrese una habitación valida";
         }
+        String nombre = nombreCliente.trim();
+        long letras = nombre.chars().filter(Character::isLetter).count();
+        if (!nombre.matches("[\\p{L} ]+") || letras < 4) {
+            return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        }
         return null;
     }
 }
