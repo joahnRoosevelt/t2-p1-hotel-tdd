@@ -27,6 +27,9 @@ public class RegistroHabitacionService {
         if (!esNombreValido(nombreCliente)) {
             return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
         }
+        if (!esFechaFutura(fechaReserva)) {
+            return "Debe ingresar una fecha valida";
+        }
         return null;
     }
 
@@ -42,5 +45,9 @@ public class RegistroHabitacionService {
         String limpio = nombre.trim();
         long letras = limpio.chars().filter(Character::isLetter).count();
         return limpio.matches(SOLO_LETRAS_Y_ESPACIOS) && letras >= MINIMO_LETRAS;
+    }
+
+    private boolean esFechaFutura(LocalDate fecha) {
+        return fecha.isAfter(LocalDate.now(clock));
     }
 }
