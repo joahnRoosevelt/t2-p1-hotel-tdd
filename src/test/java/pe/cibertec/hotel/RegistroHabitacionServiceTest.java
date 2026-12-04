@@ -42,4 +42,16 @@ class RegistroHabitacionServiceTest {
         assertEquals("Debe ingresar los datos requeridos", resultado);
         verify(repository, never()).guardar(any());
     }
+
+
+    @Test
+    @DisplayName("TC02: habitación 450 muestra 'Ingrese una habitación valida'")
+    void habitacionFueraDeRangoMuestraHabitacionInvalida() {
+        String resultado = service.registrar("450", "Juan", FECHA_FUTURA);
+
+        assertEquals("Ingrese una habitación valida", resultado);
+        verify(repository, never()).guardar(any());
+    }
+
+
 }
