@@ -76,4 +76,13 @@ class RegistroHabitacionServiceTest {
     }
 
 
+    @Test
+    @DisplayName("TC05: datos válidos muestran 'El registro ha sido exitoso' y se guarda la reserva")
+    void datosValidosRegistranLaReserva() {
+        String resultado = service.registrar("205", "Juan Pérez", FECHA_FUTURA);
+
+        assertEquals("El registro ha sido exitoso", resultado);
+        verify(repository).guardar(new Reserva("205", "Juan Pérez", FECHA_FUTURA));
+    }
+
 }
