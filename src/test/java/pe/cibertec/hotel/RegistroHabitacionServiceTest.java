@@ -54,4 +54,15 @@ class RegistroHabitacionServiceTest {
     }
 
 
+
+    @Test
+    @DisplayName("TC03: cliente 'Ana' muestra mensaje de mínimo cuatro caracteres")
+    void nombreConMenosDeCuatroLetrasMuestraNombreInvalido() {
+        String resultado = service.registrar("205", "Ana", FECHA_FUTURA);
+
+        assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
+        verify(repository, never()).guardar(any());
+    }
+
+
 }
