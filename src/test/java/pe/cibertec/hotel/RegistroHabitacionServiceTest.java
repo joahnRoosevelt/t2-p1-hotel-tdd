@@ -65,4 +65,15 @@ class RegistroHabitacionServiceTest {
     }
 
 
+
+    @Test
+    @DisplayName("TC04: fecha igual a hoy muestra 'Debe ingresar una fecha valida'")
+    void fechaIgualAHoyMuestraFechaInvalida() {
+        String resultado = service.registrar("205", "Juan", HOY);
+
+        assertEquals("Debe ingresar una fecha valida", resultado);
+        verify(repository, never()).guardar(any());
+    }
+
+
 }
